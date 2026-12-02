@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Shark vs. contribution graph.
+Shark vs. contribution graph (O2S Labs panel).
 
 Fetches a GitHub user's contribution calendar and renders an animated SVG
 where a shark sweeps across the year and eats every green square.
