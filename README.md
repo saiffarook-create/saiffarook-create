@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Hi, I'm Saif. Co-founder and CTO of O2S Labs. I build secure business software with AI engineering teams. Studying Cybersecurity and Networks, based in New Cairo, Egypt.">
+  <img src="./assets/header.svg" width="100%" alt="Saif Farouk. CTO at O2S Labs. Secure business software, built fast with AI engineering teams.">
+</p>
+
+<p align="center">
+  <img src="./assets/divider.svg" width="100%" alt="">
 </p>
 
 <p align="center">
