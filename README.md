@@ -7,13 +7,21 @@
 </p>
 
 <p align="center">
-  <b>Saif Farouk.</b> Co-founder and CTO of <a href="https://otwoslabs.com">O2S Labs</a>, where I also lead business development.<br>
-  I'm studying <b>Cybersecurity &amp; Networks</b> at the <b>University of East London</b>, based in New Cairo.
+  <b>Saif Farouk.</b> First-year Cybersecurity &amp; Networks student at the <b>University of East London</b>,<br>
+  and already co-founder, CTO and head of business development at <a href="https://otwoslabs.com">O2S Labs</a>, a software studio shipping client work.
 </p>
 
 <p align="center">
-  I build the systems businesses run on: booking platforms, internal tools, client portals and websites, in English and Arabic.<br>
-  AI agents write most of the code. I run them like a disciplined engineering team, and I hold the result to a security standard.
+  <b>AI made code cheap. It didn't make it safe.</b> That's the gap I work in.<br>
+  I run AI agents like a disciplined engineering team: every agent owns a lane, every change gets an independent review,<br>
+  and nothing is called done without the test output. Then I hold the result to a security standard most fast builders skip.
+</p>
+
+<p align="center">
+  <b>Proof, not adjectives:</b><br>
+  708 tests and 400,000 random pricing cases on a booking engine that handles real money.<br>
+  Review agents caught a bug where a cancelled booking could still hold the customer's money, before any customer hit it.<br>
+  A production site I built and run, hardened across two security review rounds: 6 vulnerabilities fixed, SPF, DMARC and DNSSEC live.
 </p>
 
 <p align="center">
