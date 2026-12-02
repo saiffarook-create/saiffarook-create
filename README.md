@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/stack.svg" width="100%" alt="TypeScript, Next.js, Supabase, PostgreSQL, Cloudflare Workers, Expo, Python, Claude Code and FFmpeg.">
+  <img src="./assets/stack.svg" width="100%" alt="Stack: TypeScript, JavaScript, Python, HTML and CSS, Bash, PowerShell, Next.js, React, Node.js, Expo, Tailwind, Supabase, PostgreSQL, Cloudflare Workers, Vercel, Playwright, k6, GitHub Actions, Git, scikit-learn, LightGBM, XGBoost, pandas, Streamlit, Power BI, three.js, FFmpeg, headless Chrome, Claude Code and Cisco Packet Tracer.">
 </p>
 
 <p align="center">

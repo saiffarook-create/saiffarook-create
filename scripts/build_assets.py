@@ -255,14 +255,35 @@ def work_private():
 SI = os.environ.get("SIMPLE_ICONS", "/home/claude/work/fonts/si/package/icons")
 STACK = [
     ("typescript", "#3178C6", "TYPESCRIPT", "WEB AND APIS"),
+    ("javascript", "#F7DF1E", "JAVASCRIPT", "FRONT END"),
+    ("python", "#FFD43B", "PYTHON", "ML AND SCRIPTS"),
+    ("html5", "#E34F26", "HTML AND CSS", "INTERFACES"),
+    ("gnubash", PAPER, "BASH", "COMMAND LINE"),
+    (None, "#5391FE", "POWERSHELL", "WINDOWS SCRIPTS", "PS"),
     ("nextdotjs", PAPER, "NEXT.JS", "SITES AND CMS"),
+    ("react", "#61DAFB", "REACT", "INTERFACES"),
+    ("nodedotjs", "#5FA04E", "NODE.JS", "BACKEND APIS"),
+    ("expo", PAPER, "EXPO", "MOBILE APPS"),
+    ("tailwindcss", "#38BDF8", "TAILWIND", "STYLING"),
     ("supabase", "#3FCF8E", "SUPABASE", "AUTH AND STORAGE"),
     ("postgresql", "#699ECA", "POSTGRESQL", "RLS AND LEDGERS"),
     ("cloudflareworkers", "#F38020", "WORKERS", "ON CLOUDFLARE"),
-    ("expo", PAPER, "EXPO", "MOBILE APPS"),
-    ("python", "#FFD43B", "PYTHON", "ML AND SCRIPTS"),
+    ("vercel", PAPER, "VERCEL", "HOSTING"),
+    (None, "#45BA4B", "PLAYWRIGHT", "END-TO-END TESTS", "PW"),
+    ("k6", "#9B7EF8", "K6", "LOAD TESTS"),
+    ("githubactions", "#2088FF", "GITHUB ACTIONS", "CI"),
+    ("git", "#F05032", "GIT", "VERSION CONTROL"),
+    ("scikitlearn", "#F7931E", "SCIKIT-LEARN", "CLASSICAL ML"),
+    (None, "#9BC53D", "LIGHTGBM", "GRADIENT BOOSTING", "LGB"),
+    (None, "#3FA9F5", "XGBOOST", "GRADIENT BOOSTING", "XGB"),
+    ("pandas", "#B39DDB", "PANDAS", "DATA WRANGLING"),
+    ("streamlit", "#FF4B4B", "STREAMLIT", "ML DEMOS"),
+    (None, "#F2C811", "POWER BI", "DASHBOARDS", "BI"),
+    ("threedotjs", PAPER, "THREE.JS", "3D AND MOTION"),
+    ("ffmpeg", "#5CB85C", "FFMPEG", "VIDEO RENDERING"),
+    ("googlechrome", "#4285F4", "HEADLESS CHROME", "FRAME RENDERS"),
     ("claude", "#D97757", "CLAUDE CODE", "AI ENGINEERING"),
-    ("ffmpeg", "#5CB85C", "FFMPEG", "LAUNCH FILMS"),
+    ("cisco", "#1BA0D7", "PACKET TRACER", "NETWORK LABS"),
 ]
 
 
@@ -272,22 +293,29 @@ def icon_path(slug):
 
 
 def stack():
-    H = 396
     tw, th = 384, 116
+    rows = (len(STACK) + 2) // 3
+    H = 12 + rows * (th + 8) + 4
+    cyc = len(STACK) * 2
+    on = 100 / len(STACK)
     body = [card(W, H)]
-    css = [".hl{opacity:0;animation:step 18s ease-in-out infinite}"
-           "@keyframes step{0%,9%{opacity:1}11%,100%{opacity:0}}"]
-    for i, (slug, col, name, cap) in enumerate(STACK):
+    css = [f".hl{{opacity:0;animation:step {cyc}s ease-in-out infinite}}"
+           f"@keyframes step{{0%,{on * .8:.2f}%{{opacity:1}}{on:.2f}%,100%{{opacity:0}}}}"]
+    for i, item in enumerate(STACK):
+        slug, col, name, cap = item[:4]
         x, y = 12 + (i % 3) * (tw + 8), 12 + (i // 3) * (th + 8)
         g = [f'<rect x=".5" y=".5" width="{tw - 1}" height="{th - 1}" rx="14" fill="{INK}" stroke="{INK2}"/>',
              f'<rect class="hl" style="animation-delay:{i * 2}s" x=".5" y=".5" width="{tw - 1}" height="{th - 1}" rx="14" fill="none" stroke="{LIME}" stroke-width="1.6"/>',
-             f'<rect x="20" y="22" width="72" height="72" rx="17" fill="{INK2}"/>',
-             f'<path transform="translate(35.8 37.8) scale(1.68)" d="{icon_path(slug)}" fill="{col}"/>',
-             text(name, 112, 62, 34, "display", PAPER),
-             text(cap, 113, 88, 15, "mono", LINE, track=0.2)]
+             f'<rect x="20" y="22" width="72" height="72" rx="17" fill="{INK2}"/>']
+        if slug:
+            g.append(f'<path transform="translate(35.8 37.8) scale(1.68)" d="{icon_path(slug)}" fill="{col}"/>')
+        else:
+            g.append(text(item[4], 56, 66, 24 if len(item[4]) < 3 else 20, "mono", col, "middle"))
+        g.append(text(name, 112, 62, 34, "display", PAPER))
+        g.append(text(cap, 113, 88, 15, "mono", LINE, track=0.2))
         body.append(f'<g transform="translate({x} {y})">{"".join(g)}</g>')
     return svg(W, H, "Technology stack", "".join(body), "".join(css),
-               "Nine tools: " + ", ".join(f"{n.title()} ({c.lower()})" for _, _, n, c in STACK) + ".")
+               f"{len(STACK)} tools: " + ", ".join(f"{it[2].title()} ({it[3].lower()})" for it in STACK) + ".")
 
 
 # ------------------------------------------------------------ glyph table ----
